@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Energy | Sistemas Fotovoltaicos Premium</title>
+    <style>
+        /* Paleta Ecológica Corporativa y Configuración Global */
+        :root {
+            --primary: #132a13;       /* Verde bosque denso Premium */
+            --secondary: #31572c;     /* Verde follaje elegante */
+            --accent: #ff9f1c;        /* Amarillo/Naranja Sol puro */
+            --accent-hover: #e08600;
+            --light-cream: #f4f7f4;   /* Fondo general suave */
+            --white: #ffffff;
+            --dark-gray: #2d3748;
+            --light-gray: #edf2f7;
+            --shadow-lg: 0 15px 35px rgba(19, 42, 19, 0.08);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-cream);
+            color: var(--dark-gray);
+            line-height: 1.7;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Header / Navegación */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #e2ece9;
+        }
+
+        .header-wrap {
+            display: block;
+            padding: 20px 0;
+        }
+
+        .nav-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .nav-table td {
+            vertical-align: middle;
+        }
+
+        .logo-title {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--secondary);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: -2px;
+        }
+
+        .nav-links {
+            text-align: right;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            margin-left: 35px;
+            font-size: 15px;
+            transition: color 0.2s ease;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Hero Section Imponente para PC */
+        .hero-banner {
+            background: linear-gradient(rgba(19, 42, 19, 0.88), rgba(49, 87, 44, 0.82)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23ffffff" stroke-width="0.5" stroke-opacity="0.1"/></svg>');
+            background-size: cover;
+            color: var(--white);
+            padding: 120px 0 140px 0;
+            text-align: center;
+            border-bottom: 8px solid var(--accent);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-banner h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+            color: var(--white);
+        }
+
+        .hero-banner p {
+            font-size: 21px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Botones e Interacciones */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+            padding: 18px 45px;
+            border-radius: 4px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(255, 159, 28, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 159, 28, 0.5);
+        }
+
+        /* Secciones */
+        .section-padding {
+            padding: 90px 0;
+        }
+
+        .section-bg-white {
+            background-color: var(--white);
+            border-bottom: 1px solid #e2ece9;
+        }
+
+        .title-block {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .title-block h2 {
+            font-size: 36px;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .title-underline {
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Distribución de Columnas */
+        .split-layout {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 40px 0;
+            margin: 0 -40px;
+        }
+
+        .split-cell {
+            width: 50%;
+            vertical-align: top;
+        }
+
+        /* Módulo Premium de Oferta */
+        .premium-offer-box {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #e2ece9;
+            border-top: 6px solid var(--primary);
+            overflow: hidden;
+        }
+
+        .offer-top {
+            background-color: #f4faf6;
+            padding: 35px;
+            border-bottom: 1px solid #e2ece9;
+            text-align: center;
+        }
+
+        .offer-tag {
+            display: inline-block;
+            background-color: #e53e3e;
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .offer-top h3 {
+            font-size: 28px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .offer-details {
+            padding: 40px;
+        }
+
+        .include-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .spec-list {
+            list-style: none;
+        }
+
+        .spec-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .spec-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--secondary);
+            font-weight: 900;
+            font-size: 18px;
+        }
+
+        /* Panel Lateral de Precios */
+        .pricing-card {
+            background-color: #f8faf8;
+            border: 1px solid #e2ece9;
+            border-radius: 8px;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .old-price-tag {
+            font-size: 18px;
+            color: #a0aec0;
+            text-decoration: line-through;
+            margin-bottom: 4px;
+        }
+
+        .new-price-tag {
+            font-size: 46px;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .price-conditions {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 25px;
+        }
+
+        .corporate-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2ece9;
+            padding: 40px;
+        }
+
+        .corporate-card h3 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .corporate-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .corporate-table td {
+            padding: 14px 0;
+            border-bottom: 1px solid #edf2f7;
+            font-size: 15px;
+        }
+
+        .corporate-table td.label {
+            font-weight: 700;
+            color: var(--secondary);
+            width: 35%;
+        }
+
+        /* Bloques de Tres Columnas */
+        .features-layout {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 25px;
+        }
+
+        .feature-cell {
+            width: 33.33%;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            padding: 35px;
+            border-top: 4px solid var(--secondary);
+            vertical-align: top;
+        }
+
+        .feature-cell h4 {
+            font-size: 19px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .attr-badge {
+            display: inline-block;
+            background-color: #eef7ee;
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 6px 16px;
+            border-radius: 4px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #d3ebd3;
+        }
+
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 50px 0;
+            font-size: 14px;
+            border-top: 5px solid var(--accent);
+        }
+
+        .footer-table {
+            width: 100%;
+        }
+
+        .footer-credits {
+            text-align: right;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-wrap">
+                <table class="nav-table">
+                    <tr>
+                        <td>
+                            <div class="logo-title">Natural Energy</div>
+                            <div class="logo-subtitle">Sistemas Fotovoltaicos</div>
+                        </td>
+                        <td class="nav-links">
+                            <a href="#inicio">Inicio</a>
+                            <a href="#propuesta">Súper Oferta</a>
+                            <a href="#empresa">Corporativo</a>
+                            <a href="#valores">Enfoque</a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-banner" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Sustentabilidad y Autonomía Energética Absoluta para la Región</h1>
+                <p>Protegemos tu economía frente al alza de tarifas eléctricas mediante soluciones de ingeniería solar de alta gama llave en mano.</p>
+                <a href="#propuesta" class="cta-button">Ver Solución Destacada</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="propuesta">
+        <div class="container">
+            <div class="title-block">
+                <h2>Solución Comercial Destacada</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <table class="split-layout">
+                <tr>
+                    <td class="split-cell">
+                        <div class="premium-offer-box">
+                            <div class="offer-top">
+                                <span class="offer-tag">Promoción de Lanzamiento 2026</span>
+                                <h3>Kit Solar Integra "Hogar Autónomo"</h3>
+                                <p>Ingeniería fotovoltaica completa, materiales premium e instalación certificada</p>
+                            </div>
+                            <div class="offer-details">
+                                <div class="include-title">Componentes de Alta Gama Incluidos:</div>
+                                <ul class="spec-list">
+                                    <li><strong>10 Paneles Solares Monocristalinos (550W c/u)</strong> de altísima eficiencia y captación optimizada.</li>
+                                    <li><strong>2 Inversores Solares Inteligentes de 5kW</strong> con monitoreo digital remoto de rendimiento.</li>
+                                    <li><strong>2 Baterías de Litio Solar de Ciclo Profundo (5kWh c/u)</strong> para respaldo total continuo nocturno.</li>
+                                    <li><strong>Estructuras de montaje reforzadas</strong> fabricadas a medida según requerimientos de techumbre.</li>
+                                    <li><strong>Kit de conductores eléctricos, conectores MC4</strong> y tableros con protecciones normalizadas.</li>
+                                    <li><strong>Instalación técnica especializada, transporte y puesta en marcha</strong> llave en mano en toda la zona.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="split-cell">
+                        <div class="pricing-card">
+                            <div class="old-price-tag">Precio de Lista Regular: $7.150.000 CLP</div>
+                            <div class="new-price-tag">$5.620.000</div>
+                            <div class="price-conditions">Pesos Chilenos (CLP) • IVA Incluido • Todo Incluido Sin Costos Ocultos</div>
+                            <a href="#" class="cta-button" style="display:block; text-align:center; padding: 20px 0;">Solicitar Estudio de Factibilidad</a>
+                        </div>
+
+                        <div class="corporate-card" style="margin-top: 30px;">
+                            <h3>Ventajas de Nuestro Ecosistema</h3>
+                            <p style="font-size: 15px; color:#4a5568; margin-bottom: 15px;">Diseñamos plantas solares residenciales y comerciales preparadas para las condiciones climáticas del norte del país, asegurando retorno de inversión y estabilidad eléctrica.</p>
+                            <div>
+                                <span class="attr-badge">100% Seguro</span>
+                                <span class="attr-badge">Estable</span>
+                                <span class="attr-badge">Sustentable</span>
+                                <span class="attr-badge">Transparente</span>
+                                <span class="attr-badge">Innovador</span>
+                                <span class="attr-badge">Garantizado</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="section-padding section-bg-white" id="empresa">
+        <div class="container">
+            <table class="split-layout">
+                <tr>
+                    <td class="split-cell">
+                        <div style="padding-top: 10px;">
+                            <h3 style="font-size: 32px; margin-bottom: 25px; color: var(--primary); font-weight:800;">Sobre Natural Energy</h3>
+                            <p style="margin-bottom: 20px; font-size: 16px; color: #4a5568;">Fundada en 2026, nuestra compañía nació con el propósito firme de ofrecer alternativas tecnológicas viables frente a las constantes alzas en las tarifas de distribución eléctrica y la urgente necesidad de descarbonizar la matriz energética local.</p>
+                            <p style="font-size: 16px; color: #4a5568; font-style: italic; font-weight: 600; color: var(--secondary);">"Queremos llevar energía limpia a las personas y lugares aislados donde no hay electricidad, transformando su realidad y abriendo nuevas oportunidades de desarrollo sustentable."</p>
+                        </div>
+                    </td>
+                    <td class="split-cell">
+                        <div class="corporate-card">
+                            <h3>Ficha Institucional del Proyecto</h3>
+                            <table class="corporate-table">
+                                <tr><td class="label">Representante</td><td>Daniela Lobos</td></tr>
+                                <tr><td class="label">Especialidad</td><td>Ingeniería de Energías Renovables</td></tr>
+                                <tr><td class="label">Ubicación Operativa</td><td>Salida Norte, Copiapó, Región de Atacama</td></tr>
+                                <tr><td class="label">Equipo Técnico</td><td>Guillermo Martínez &bull; Ezequiel Melgar<br>Arnold Quiroz &bull; Brad Tristán</td></tr>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="section-padding" id="valores">
+        <div class="container">
+            <div class="title-block">
+                <h2>Pilares Estratégicos y Valores</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <table class="features-layout">
+                <tr>
+                    <td class="feature-cell">
+                        <h4>Necesidades que Resolvemos</h4>
+                        <p>Mitigamos el impacto financiero del costo eléctrico, garantizamos el suministro limpio e ininterrumpido en zonas alejadas con acceso limitado y ofrecemos soluciones sustentables estructuradas para el presupuesto familiar.</p>
+                    </td>
+                    <td class="feature-cell">
+                        <h4>Visión de Sostenibilidad</h4>
+                        <p>Proyectamos la erradicación total de generadores a combustión diésel en entornos agrícolas de la provincia en los primeros meses, consolidando comunidades autónomas que no dependan de la infraestructura central.</p>
+                    </td>
+                    <td class="feature-cell">
+                        <h4>Compromiso y Valores</h4>
+                        <p>Nos regimos bajo estrictos estándares de responsabilidad medioambiental, honestidad presupuestaria, innovación en hardware, seguridad rigurosa en el montaje técnico y calidad garantizada en cada entrega.</p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <table class="footer-table">
+                <tr>
+                    <td>
+                        <div class="footer-logo">NATURAL ENERGY</div>
+                        <p style="opacity: 0.6; font-size:13px;">Copiapó, Región de Atacama, Chile &bull; Año de Fundación 2026</p>
+                    </td>
+                    <td class="footer-credits">
+                        <p>Desarrollo Técnico Profesional - Ingeniería Fotovoltaica</p>
+                        <p style="font-size:12px; margin-top:5px; opacity:0.5;">Todos los derechos reservados &copy; 2026</p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </footer>
+
+</body>
+</html>
